@@ -1,0 +1,163 @@
+/* ================================
+   Theme (Pico overrides & tokens)
+================================== */
+:root {
+  /* brand + surfaces */
+  --bg: #f5f7fa;          /* page background */
+  --surface: #ffffff;     /* cards & header surface */
+  --brand: #0e7ac4;       /* accent color */
+
+  /* bind to Pico so components inherit */
+  --pico-background-color: var(--bg);
+  --pico-card-background-color: var(--surface);
+  --pico-primary: var(--brand);
+  --pico-primary-hover: color-mix(in srgb, var(--brand), #000 8%);
+  --pico-muted-border-color: #e7edf6;
+}
+
+/* ================================
+   Layout helpers
+================================== */
+.container { padding-block: 1.5rem; }
+
+main.container > h1 {
+  margin: 1rem 0 1.25rem;
+}
+
+/* Page background (soft radial accents) */
+body {
+  background:
+    radial-gradient(1200px 600px at -10% -20%, rgba(99, 102, 241, 0.06), transparent 50%),
+    radial-gradient(900px 500px  at 120% 10%, rgba(99, 102, 241, 0.06), transparent 50%),
+    var(--pico-background-color);
+  color: var(--pico-color);
+}
+
+/* ================================
+   Header
+================================== */
+header {
+  margin-bottom: 1.5rem;
+  background-color: var(--surface);
+  box-shadow: 0 2px 12px rgba(0,0,0,.06);
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: .75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.header-left { display: flex; align-items: center; gap: .75rem; }
+.header-left img { width: 72px; height: auto; display: block; }
+.header-left h1 { margin: 0; font-size: 1.5rem; }
+
+.header-right { display: flex; align-items: center; gap: .5rem; }
+
+/* Button styled to match Pico */
+.nav-btn {
+  --pico-background-color: var(--pico-primary);
+  --pico-color: var(--pico-primary-inverse);
+  border: none;
+  border-radius: var(--pico-border-radius);
+  padding: .5rem .9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nav-btn:hover { filter: brightness(.95); }
+
+/* ================================
+   Cards (list page)
+================================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+  align-items: stretch; /* equal height columns */
+}
+
+/* Base card */
+.grid > article {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  padding: 0; /* inner sections control spacing */
+  border-radius: var(--pico-border-radius);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--pico-card-background-color), white 6%),
+    var(--pico-card-background-color)
+  );
+  box-shadow: 0 8px 22px rgba(0,0,0,.06);
+  overflow: hidden; /* clip rounded corners for image */
+  transition: transform .08s ease, box-shadow .2s ease;
+}
+
+.grid > article:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0,0,0,.10);
+}
+
+/* Card media (consistent heights) */
+.grid > article > img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  border-radius: 0; /* image already clipped by overflow */
+}
+
+/* Card body & meta */
+.card-body { padding: 1rem 1rem .75rem; }
+.card-body h3 { margin: .25rem 0 .5rem; line-height: 1.2; }
+
+.card-meta {
+  margin: 0;
+  color: var(--pico-muted-color);
+}
+.card-meta b { color: inherit; }
+
+/* Card footer (button pinned to bottom) */
+.card-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--pico-muted-border-color, rgba(0,0,0,.06));
+  padding: .85rem 1rem 1rem;
+  display: flex;
+  justify-content: flex-start;
+}
+.card-footer a[role="button"] { min-width: 9rem; }
+
+/* ================================
+   Detail page (trail.html)
+================================== */
+#trail-detail {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-card-background-color);
+  box-shadow: 0 8px 22px rgba(0,0,0,.06);
+}
+#trail-detail > img {
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  border-radius: .5rem;
+}
+
+/* ================================
+   Media defaults
+================================== */
+img { width: 100%; height: auto; border-radius: .5rem; }
+
+/* ================================
+   Dark mode tweaks
+================================== */
+@media (prefers-color-scheme: dark) {
+  .grid > article { box-shadow: 0 10px 28px rgba(0,0,0,.40); }
+  #trail-detail   { box-shadow: 0 10px 28px rgba(0,0,0,.40); }
+}
